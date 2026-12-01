@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Ganjil 2026/2027 - Kimia XI | SMAIT Al Ishlah Gorontalo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar untuk kenyamanan navigasi */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .chem-sub {
+      font-size: 0.75em;
+      vertical-align: sub;
+    }
+    .chem-sup {
+      font-size: 0.75em;
+      vertical-align: super;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- ==================== GLOBAL LOADING OVERLAY ==================== -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex-col items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full shadow-2xl flex flex-col items-center text-center">
+      <div class="w-12 h-12 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mb-4"></div>
+      <h3 id="loadingTitle" class="text-lg font-bold text-slate-800">Memuat Data...</h3>
+      <p id="loadingSubtitle" class="text-sm text-slate-500 mt-1">Mohon tunggu sebentar, sedang menyinkronkan dengan server sekolah.</p>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL DIALOG ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+      <div class="flex items-start gap-4">
+        <div id="modalIconContainer" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-600">
+          <!-- Icon injected via JS -->
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modalActions" class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+        <!-- Buttons injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: HALAMAN LOGIN ==================== -->
+  <main id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-100 overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-emerald-600 px-6 py-8 text-white text-center relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-emerald-300/10 rounded-full blur-2xl"></div>
+        
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-20 h-20 bg-white rounded-2xl p-2 shadow-lg mb-4 flex items-center justify-center">
+            <img 
+              src="https://iili.io/Ce8iqts.png" 
+              alt="Logo SMAIT Al Ishlah Gorontalo" 
+              class="w-full h-full object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/120x120/065f46/ffffff?text=SMAIT';"
+            />
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-emerald-50 tracking-wide mb-2">
+            COMPUTER-BASED TEST (CBT)
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SMA Islam Terpadu Al Ishlah Gorontalo</h1>
+          <p class="text-emerald-100 text-sm mt-1 font-medium">Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027</p>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Info Card -->
+        <div class="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Kelas / Fase</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">XI / Fase F</p>
+          </div>
+          <div class="border-x border-slate-200">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Jumlah Soal</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">25 Butir</p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Alokasi Waktu</p>
+            <p class="text-xs sm:text-sm font-bold text-brand-700 mt-0.5">60 Menit</p>
+          </div>
+        </div>
+
+        <!-- Status Koneksi Server -->
+        <div id="serverStatusBadge" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="serverDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="serverStatusText" class="font-medium">Menghubungkan ke server data siswa...</span>
+          </div>
+          <button type="button" onclick="fetchInitialData()" class="underline font-semibold hover:text-amber-950 ml-2 shrink-0">Muat Ulang</button>
+        </div>
+
+        <!-- Pencarian & Pilih Nama Siswa -->
+        <div class="space-y-2">
+          <label for="studentSearch" class="block text-sm font-semibold text-slate-700">1. Cari & Pilih Nama Peserta Ujian</label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="studentSearch" 
+              placeholder="Ketik nama Anda untuk mencari..." 
+              autocomplete="off"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <select 
+            id="studentSelect" 
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+          >
+            <option value="">-- Pilih Nama Anda dari Daftar --</option>
+          </select>
+        </div>
+
+        <!-- Pilih Mata Pelajaran -->
+        <div class="space-y-2">
+          <label for="subjectSelect" class="block text-sm font-semibold text-slate-700">2. Pilih Mata Pelajaran</label>
+          <select 
+            id="subjectSelect" 
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+          >
+            <option value="Kimia">Kimia (Kelas XI / Fase F)</option>
+          </select>
+        </div>
+
+        <!-- Tata Tertib Singkat -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-1.5">
+          <p class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Petunjuk & Integritas Ujian:
+          </p>
+          <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside leading-relaxed">
+            <li>Awali pengerjaan dengan membaca <em>Basmalah</em> dan jujur dalam mengerjakan.</li>
+            <li>Dilarang berpindah tab atau keluar dari halaman ujian; sistem mencatat setiap perpindahan layar.</li>
+            <li>Setiap peserta hanya diperbolehkan mengerjakan 1 kali pada mata pelajaran yang sama.</li>
+          </ul>
+        </div>
+
+        <button 
+          id="startExamBtn"
+          type="button"
+          onclick="handleStartExam()"
+          class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"
+        >
+          <span>Mulai Ujian Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: HALAMAN UJIAN CBT ==================== -->
+  <div id="examView" class="hidden flex-1 flex flex-col min-h-screen">
+    <!-- Sticky Header Ujian -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Identitas Sekolah & Siswa -->
+        <div class="flex items-center gap-3 min-w-0">
+          <img 
+            src="https://iili.io/Ce8iqts.png" 
+            alt="Logo" 
+            class="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-xl border border-slate-100 p-1 bg-white shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/065f46/ffffff?text=SMAIT';"
+          />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200">KIMIA • XI</span>
+              <span id="headerViolationBadge" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                Pindah Tab: <span id="violationCountDisplay">0</span>x
+              </span>
+            </div>
+            <p id="headerStudentName" class="text-sm sm:text-base font-bold text-slate-900 truncate mt-0.5">Nama Peserta</p>
+          </div>
+        </div>
+
+        <!-- Timer & Tombol Navigasi Mobile -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono shadow-sm">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="text-sm sm:text-base font-bold tracking-wider">60:00</span>
+          </div>
+
+          <button 
+            type="button"
+            onclick="toggleMobileNav()"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 text-xs font-bold"
+            aria-label="Daftar Nomor Soal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span class="hidden sm:inline">Nomor</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Ujian -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Kolom Kiri: Area Soal (8 Kolom di Desktop) -->
+      <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+        <!-- Sub-header Nomor & Tipe Soal -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white font-bold text-sm shadow-sm">
+              Soal No. <span id="currentQuestionNumber">1</span>
+            </span>
+            <span id="questionTypeBadge" class="px-3 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-semibold">
+              Pilihan Ganda
+            </span>
+          </div>
+          <span class="text-xs text-slate-500 font-medium">
+            Progres: <strong id="answeredProgressText" class="text-slate-800">0/25</strong> terjawab
+          </span>
+        </div>
+
+        <!-- Isi Teks Soal, Gambar/Diagram, & Opsi Jawaban -->
+        <div id="questionContainer" class="p-5 sm:p-7 space-y-6 flex-1">
+          <!-- Dirender secara dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Footer Navigasi Soal -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button 
+            id="prevBtn"
+            type="button"
+            onclick="navigateQuestion(-1)"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button 
+            id="doubtBtn"
+            type="button"
+            onclick="toggleDoubt()"
+            class="px-4 py-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm flex items-center gap-2 transition"
+          >
+            <input type="checkbox" id="doubtCheckbox" class="w-4 h-4 accent-amber-500 pointer-events-none rounded" />
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button 
+            id="nextBtn"
+            type="button"
+            onclick="navigateQuestion(1)"
+            class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition"
+          >
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 Kolom di Desktop) -->
+      <aside id="navPanelDrawer" class="hidden lg:block lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 sticky top-24">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-slate-800 text-base">Navigasi Nomor Soal</h2>
+          <button type="button" onclick="toggleMobileNav()" class="lg:hidden text-slate-400 hover:text-slate-600 p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Legenda Warna -->
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-100 mb-4">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block shrink-0"></span>
+            <span>Terjawab</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block shrink-0"></span>
+            <span>Ragu-ragu</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-md bg-slate-200 inline-block shrink-0"></span>
+            <span>Belum</span>
+          </div>
+        </div>
+
+        <!-- Grid Nomor Soal -->
+        <div id="questionNavGrid" class="grid grid-cols-5 gap-2 mb-6">
+          <!-- Tombol nomor 1..25 di-render via JS -->
+        </div>
+
+        <!-- Tombol Kumpulkan Ujian -->
+        <button 
+          type="button"
+          onclick="confirmSubmitExam()"
+          class="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Kumpulkan Ujian</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: HALAMAN BUKTI SELESAI UJIAN ==================== -->
+  <section id="receiptView" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center">
+      <div class="bg-gradient-to-br from-brand-700 to-emerald-600 px-6 py-8 text-white">
+        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mx-auto flex items-center justify-center mb-4">
+          <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold">Ujian Berhasil Dikumpulkan!</h2>
+        <p class="text-emerald-100 text-sm mt-1">Alhamdulillah, jawaban Anda telah tersimpan aman di server sekolah.</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 text-left space-y-3 text-sm">
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Sekolah</span>
+            <span class="font-bold text-slate-800 text-right">SMAIT Al Ishlah Gorontalo</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Nama Peserta</span>
+            <span id="receiptName" class="font-bold text-slate-900 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Mata Pelajaran</span>
+            <span id="receiptSubject" class="font-bold text-brand-700 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Waktu Pengumpulan</span>
+            <span id="receiptTimestamp" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Durasi Pengerjaan</span>
+            <span id="receiptDuration" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-slate-500">Status Pengiriman</span>
+            <span id="receiptSyncStatus" class="inline-flex items-center gap-1.5 font-bold text-emerald-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tersimpan di Server
+            </span>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Hasil nilai akhir akan diumumkan oleh guru mata pelajaran setelah proses rekapitulasi selesai. Silakan tutup halaman ini atau kembali ke beranda.
+        </p>
+
+        <button 
+          type="button"
+          onclick="returnToLogin()"
+          class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition"
+        >
+          Kembali ke Halaman Awal
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JAVASCRIPT LOGIC & BANK SOAL ==================== -->
+  <script>
+    /**
+     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT
+     * URL Web App GAS aktif untuk sinkronisasi data siswa, mapel, dan pengumpulan hasil ujian.
+     */
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbx9fs_eBj2FY_CwyaF4WTkh0Yms5iWZalCW_4dRRgHgrXli1PXQet7RmquetbD8WMs0/exec";
+
+    // Durasi ujian dalam detik (60 menit = 3600 detik)
+    const EXAM_DURATION_SECONDS = 60 * 60;
+
+    // Kunci penyimpanan lokal
+    const STORAGE_KEY_STATE = "cbt_asas_kimia_xi_2026_state";
+    const STORAGE_KEY_SUBMITTED = "cbt_asas_kimia_xi_2026_submitted";
+
+    /**
+     * BANK SOAL LENGKAP (25 BUTIR SOAL DARI DOKUMEN ASAS KIMIA KELAS XI 2026/2027)
+     * Tipe soal disesuaikan secara otomatis:
+     * - 'single' : Pilihan Ganda Tunggal (Radio Button)
+     * - 'multiple' : Pilihan Ganda Kompleks / Jawaban Benar Lebih Dari Satu (Checkbox)
+     * - 'matrix' : Tabel Pernyataan Benar/Salah atau Pengelompokan Variabel (Radio per baris)
+     */
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Konsep mol merupakan standar satuan yang adil dan presisi dalam mengukur jumlah partikel. Hal ini selaras dengan perintah Islam untuk menyempurnakan takaran dan timbangan secara jujur serta tidak berbuat curang (QS. Al-Mutaffifin: 1–3).<br><br>Jumlah mol dari 18 gram air (A<span class="chem-sub">r</span> H = 1, O = 16) adalah…`,
+        options: [
+          { id: 'A', text: '16' },
+          { id: 'B', text: '17' },
+          { id: 'C', text: '18' },
+          { id: 'D', text: '1' },
+          { id: 'E', text: '2' }
+        ],
+        answer: 'D' // Mr H2O = 18 -> n = 18/18 = 1 mol
+      },
+      {
+        id: 2,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Ketelitian menghitung takaran mengajarkan sikap jujur, cermat, dan tidak mengurangi hak atau ukuran dalam bermuamalah. Jika 8 gram gas metana direaksikan dengan 16 gram gas oksigen menurut reaksi:<br><div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm text-center">CH<span class="chem-sub">4</span> + 2O<span class="chem-sub">2</span> → CO<span class="chem-sub">2</span> + 2H<span class="chem-sub">2</span>O</div>Pereaksi pembatas dalam reaksi di atas adalah…`,
+        options: [
+          { id: 'A', text: 'oksigen' },
+          { id: 'B', text: 'metana' },
+          { id: 'C', text: 'hydrogen' },
+          { id: 'D', text: 'karbon' }
+        ],
+        answer: 'A' // n CH4 = 8/16 = 0,5 mol; n O2 = 16/32 = 0,5 mol (butuh 1 mol O2) -> O2 pembatas
+      },
+      {
+        id: 3,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Perbandingan massa unsur besi (Fe) dan belerang (S) dalam senyawa besi(II) sulfida (FeS) adalah 7 : 4. Jika 28 gram serbuk besi direaksikan dengan 20 gram serbuk belerang, massa FeS yang terbentuk dan massa zat yang tersisa berturut-turut adalah ....`,
+        options: [
+          { id: 'A', text: '44 gram dan 4 gram S' },
+          { id: 'B', text: '44 gram dan 4 gram Fe' },
+          { id: 'C', text: '48 gram dan 0 gram' },
+          { id: 'D', text: '38 gram dan 13 gram S' },
+          { id: 'E', text: '40 gram dan 8 gram Fe' }
+        ],
+        answer: 'A' // 28 g Fe butuh (4/7)*28 = 16 g S -> FeS = 44 g, sisa S = 20 - 16 = 4 g
+      },
+      {
+        id: 4,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Antara sistem dan lingkungan terjadi interaksi timbal balik berupa perpindahan energi (kalor). Dalam kehidupan bermasyarakat, seorang muslim tidak hidup terpisah dari lingkungannya; ia saling memberi manfaat dan saling membantu dalam kebaikan (QS. Al-Ma'idah: 2).<br><br>Satu sendok urea dilarutkan ke dalam satu gelas air, ternyata ketika diaduk suhu gelas menjadi dingin. Gelas dalam peristiwa ini disebut…`,
+        options: [
+          { id: 'A', text: 'termokimia' },
+          { id: 'B', text: 'sistem' },
+          { id: 'C', text: 'lingkungan' },
+          { id: 'D', text: 'eksoterm' },
+          { id: 'E', text: 'endoterm' }
+        ],
+        answer: 'C' // Gelas, pelarut air, dan udara sekitar merupakan lingkungan
+      },
+      {
+        id: 5,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Setelah melepaskan kelebihan energi, zat mencapai kondisi yang lebih stabil. Dalam kehidupan spiritual, melepaskan beban duniawi atau sifat egois melalui sedekah dan keikhlasan justru mengantarkan hati pada ketenangan serta kestabilan jiwa (QS. Al-Fajr: 27–28).<br><br>Perhatikan reaksi berikut ini!<br><div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm text-center">H<span class="chem-sub">2</span>(g) + ½O<span class="chem-sub">2</span>(g) → H<span class="chem-sub">2</span>O(l) &nbsp;&nbsp;&nbsp; ∆H = -285,9 kJ</div>Reaksi di atas menunjukkan bahwa :`,
+        options: [
+          { id: 'A', text: 'pembentukan 1 mol air dengan reaksi eksoterm' },
+          { id: 'B', text: 'pembentukan 1 mol air dengan reaksi endoterm' },
+          { id: 'C', text: 'penguraian 1 mol air dengan reaksi eksoterm' },
+          { id: 'D', text: 'penguraian 1 mol air dengan reaksi endoterm' },
+          { id: 'E', text: 'pembakaran 1 mol air dengan reaksi eksoterm' }
+        ],
+        answer: 'A'
+      },
+      {
+        id: 6,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Ketelitian tersebut juga mutlak diperlukan dalam menuliskan persamaan termokimia. Jika diketahui entalpi pembentukan standar (∆H°<span class="chem-sub">f</span>) gas belerang trioksida (SO<span class="chem-sub">3</span>) adalah -395,7 kJ/mol, penulisan persamaan termokimia penguraian 1 mol gas belerang trioksida yang paling tepat adalah…`,
+        options: [
+          { id: 'A', text: 'SO<span class="chem-sub">3</span>(g) → S(s) + 3/2 O<span class="chem-sub">2</span>(g) &nbsp;&nbsp;&nbsp; ∆H = +395,7 kJ' },
+          { id: 'B', text: 'S(s) + 3/2 O<span class="chem-sub">2</span>(g) → SO<span class="chem-sub">3</span>(g) &nbsp;&nbsp;&nbsp; ∆H = -395,7 kJ' },
+          { id: 'C', text: 'SO<span class="chem-sub">3</span>(g) → S(s) + 3/2 O<span class="chem-sub">2</span>(g) &nbsp;&nbsp;&nbsp; ∆H = -395,7 kJ' },
+          { id: 'D', text: 'SO<span class="chem-sub">3</span>(g) → SO<span class="chem-sub">2</span>(g) + 1/2 O<span class="chem-sub">2</span>(g) &nbsp;&nbsp;&nbsp; ∆H = +395,7 kJ' },
+          { id: 'E', text: '2SO<span class="chem-sub">3</span>(g) → 2S(s) + 3O<span class="chem-sub">2</span>(g) &nbsp;&nbsp;&nbsp; ∆H = +791,4 kJ' }
+        ],
+        answer: 'A'
+      },
+      {
+        id: 7,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Allah SWT memerintahkan manusia untuk menjaga kelestarian alam dan tidak berbuat kerusakan di muka bumi setelah Allah memperbaikinya (QS. Al-A'raf: 56). Pembakaran bahan bakar fosil berbasis karbon menghasilkan gas karbon dioksida (CO<span class="chem-sub">2</span>) yang menjadi penyebab utama pemanasan global jika dilepaskan secara berlebihan (israf, QS. Al-A'raf: 31).<br><br>Jika diketahui reaksi : <strong>C + O<span class="chem-sub">2</span> → CO<span class="chem-sub">2</span></strong><br>∆H CO<span class="chem-sub">2</span> = -48 kJ/mol<br>∆H C = -35 kJ/mol<br>∆H O<span class="chem-sub">2</span> = 25 kJ/mol<br>Perubahan entalpi reaksi adalah…`,
+        options: [
+          { id: 'A', text: '-38 kJ/mol' },
+          { id: 'B', text: '+38 kJ/mol' },
+          { id: 'C', text: '-58 kJ/mol' },
+          { id: 'D', text: '+58 kJ/mol' },
+          { id: 'E', text: '-13 kJ/mol' }
+        ],
+        answer: 'A' // ΔH = ΔH produk - ΔH reaktan = (-48) - (-35 + 25) = -48 - (-10) = -38 kJ/mol
+      },
+      {
+        id: 8,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Allah SWT berfirman bahwa pada penciptaan langit dan bumi terdapat tanda-tanda kebesaran-Nya bagi orang-orang yang berakal (ulul albab, QS. Ali 'Imran: 190), termasuk keteraturan gaya tarik dan kekuatan ikatan antaratom di alam semesta. Untuk memutus ikatan kovalen pada pereaksi diperlukan sejumlah energi (endoterm), sedangkan pembentukan ikatan baru pada hasil reaksi akan melepaskan energi (eksoterm). Perhatikan gambar tabel di bawah ini!<br>
+        <div class="my-4 flex justify-center">
+          <img 
+            src="https://iili.io/oCXwsUu.png" 
+            alt="Tabel Energi Ikatan Rata-rata" 
+            class="max-w-full sm:max-w-md h-auto rounded-2xl border border-slate-200 shadow-sm object-contain bg-white"
+            onerror="this.onerror=null; this.src='https://placehold.co/480x260/f8fafc/0f172a?text=Tabel+Energi+Ikatan';"
+          />
+        </div>
+        ∆H<span class="chem-sub">reaksi</span> dari <strong>CH<span class="chem-sub">4</span> + Cl<span class="chem-sub">2</span> → CH<span class="chem-sub">3</span>Cl + HCl</strong> adalah...`,
+        options: [
+          { id: 'A', text: '+323 kJ/mol' },
+          { id: 'B', text: '-891 kJ/mol' },
+          { id: 'C', text: '+109 kJ/mol' },
+          { id: 'D', text: '-109 kJ/mol' },
+          { id: 'E', text: '+891 kJ/mol' }
+        ],
+        answer: 'D' // Pemutusan: 4(410)+243 = 1883; Pembentukan: 3(410)+330+432 = 1992; ΔH = 1883 - 1992 = -109 kJ/mol
+      },
+      {
+        id: 9,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Dalam QS. Al-Mulk ayat 3, Allah SWT menegaskan bahwa pada ciptaan-Nya tidak terdapat sedikit pun ketidakseimbangan, termasuk keteraturan posisi pasangan elektron di sekitar atom pusat yang saling tolak-menolak untuk mencapai jarak terjauhnya (teori VSEPR).<br><br>Diketahui molekul amonia (NH<span class="chem-sub">3</span>) memiliki nomor atom N = 7 dan H = 1. Berdasarkan susunan pasangan elektron ikatan (PEI) dan pasangan elektron bebas (PEB) pada atom pusatnya, bentuk geometri NH<span class="chem-sub">3</span> adalah…`,
+        options: [
+          { id: 'A', text: 'trigonal planar' },
+          { id: 'B', text: 'piramida trigonal' },
+          { id: 'C', text: 'tetrahedral' },
+          { id: 'D', text: 'trigonal bipiramida' },
+          { id: 'E', text: 'oktahedral' }
+        ],
+        answer: 'B' // AX3E -> piramida trigonal
+      },
+      {
+        id: 10,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Perhatikan tiga molekul berikut: metana (CH<span class="chem-sub">4</span>), amonia (NH<span class="chem-sub">3</span>), dan air (H<span class="chem-sub">2</span>O) dengan nomor atom C = 6, N = 7, O = 8, H = 1. Urutan besar sudut ikatan H–X–H dari yang paling kecil hingga yang paling besar adalah…`,
+        options: [
+          { id: 'A', text: 'CH<span class="chem-sub">4</span> &lt; NH<span class="chem-sub">3</span> &lt; H<span class="chem-sub">2</span>O' },
+          { id: 'B', text: 'CH<span class="chem-sub">4</span> &lt; H<span class="chem-sub">2</span>O &lt; NH<span class="chem-sub">3</span>' },
+          { id: 'C', text: 'NH<span class="chem-sub">3</span> &lt; H<span class="chem-sub">2</span>O &lt; CH<span class="chem-sub">4</span>' },
+          { id: 'D', text: 'H<span class="chem-sub">2</span>O &lt; CH<span class="chem-sub">4</span> &lt; NH<span class="chem-sub">3</span>' },
+          { id: 'E', text: 'H<span class="chem-sub">2</span>O &lt; NH<span class="chem-sub">3</span> &lt; CH<span class="chem-sub">4</span>' }
+        ],
+        answer: 'E' // H2O (104,5°) < NH3 (107°) < CH4 (109,5°)
+      },
+      {
+        id: 11,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Dalam Islam, prinsip keseimbangan (<em>mizan</em>) merupakan hukum alam yang ditetapkan Allah SWT agar alam semesta tetap stabil. Senyawa sulfur heksafluorida (SF<span class="chem-sub">6</span>, nomor atom S = 16, F = 9) menunjukkan simetri tinggi dengan enam atom fluorin yang tersebar merata di sekitar atom belerang. Jenis hibridisasi yang terjadi pada atom pusat S adalah...`,
+        options: [
+          { id: 'A', text: 'sp<span class="chem-sup">2</span>d<span class="chem-sup">2</span>' },
+          { id: 'B', text: 'sp<span class="chem-sup">3</span>d<span class="chem-sup">2</span>' },
+          { id: 'C', text: 'sp<span class="chem-sup">3</span>d' },
+          { id: 'D', text: 'sp<span class="chem-sup">3</span>' },
+          { id: 'E', text: 'sp' }
+        ],
+        answer: 'B' // 6 domain elektron -> sp3d2
+      },
+      {
+        id: 12,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Dalam adab bermasyarakat di Islam, pembagian sumber daya dan ruang dilakukan secara merata dan adil sebelum menumpuk di satu tempat (QS. Al-Hasyr: 7). Perilaku serupa terlihat pada pengisian elektron di orbital-orbital yang setingkat energinya menurut Kaidah Hund. Jika atom nitrogen (<span class="chem-sub">7</span>N) berada pada keadaan dasar, jumlah elektron tidak berpasangan yang dimilikinya adalah...`,
+        options: [
+          { id: 'A', text: '5 elektron' },
+          { id: 'B', text: '4 elektron' },
+          { id: 'C', text: '3 elektron' },
+          { id: 'D', text: '2 elektron' },
+          { id: 'E', text: '1 elektron' }
+        ],
+        answer: 'C' // 7N: 1s2 2s2 2p3 -> 3 elektron tidak berpasangan di 2p
+      },
+      {
+        id: 13,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Unsur besi memiliki nomor atom <span class="chem-sub">26</span>Fe. Jika atom besi melepaskan 3 elektron membentuk ion Fe<span class="chem-sup">3+</span> untuk mencapai kestabilan baru, nilai keempat bilangan kuantum dari elektron terakhir pada subkulit 3d ion Fe<span class="chem-sup">3+</span> (dengan pengisian orbital dimulai dari m = -2 ke +2 dan spin pertama +1/2) adalah...`,
+        options: [
+          { id: 'A', text: 'n = 3, l = 2, m = -2, s = -1/2' },
+          { id: 'B', text: 'n = 3, l = 2, m = 0, s = +1/2' },
+          { id: 'C', text: 'n = 3, l = 2, m = +2, s = +1/2' },
+          { id: 'D', text: 'n = 4, l = 0, m = 0, s = -1/2' },
+          { id: 'E', text: 'n = 4, l = 0, m = 0, s = +1/2' }
+        ],
+        answer: 'C' // Fe3+: [Ar] 3d5 -> elektron ke-5 berada pada m = +2, s = +1/2
+      },
+      {
+        id: 14,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Dalam ajaran Islam, kondisi seimbang dan penuh (tidak pincang) mendatangkan ketenangan dan kestabilan (<em>tuma'ninah</em>). Dalam kimia kuantum, fenomena kestabilan subkulit penuh (d<span class="chem-sup">10</span>) dan setengah penuh (d<span class="chem-sup">5</span>) menyebabkan terjadinya penyimpangan konfigurasi elektron pada atom kromium (<span class="chem-sub">24</span>Cr). Konfigurasi elektron keadaan dasar dan jumlah orbital yang terisi penuh pada atom <span class="chem-sub">24</span>Cr adalah...`,
+        options: [
+          { id: 'A', text: '[Ar] 4s<span class="chem-sup">1</span> 3d<span class="chem-sup">5</span> dengan 9 orbital terisi penuh' },
+          { id: 'B', text: '[Ar] 4s<span class="chem-sup">1</span> 3d<span class="chem-sup">5</span> dengan 12 orbital terisi penuh' },
+          { id: 'C', text: '[Ar] 4s<span class="chem-sup">2</span> 3d<span class="chem-sup">4</span> dengan 10 orbital terisi penuh' },
+          { id: 'D', text: '[Ar] 4s<span class="chem-sup">2</span> 3d<span class="chem-sup">4</span> dengan 9 orbital terisi penuh' }
+        ],
+        answer: 'A' // [Ar] punya 18 elektron = 9 orbital terisi penuh; 4s1 dan 3d5 setengah penuh
+      },
+      {
+        id: 15,
+        type: 'single',
+        typeLabel: 'Pilihan Ganda',
+        question: `Konsep laju reaksi sebagai perubahan konsentrasi zat tiap satuan waktu. Dalam ruang tertutup bervolume 2 L, sebanyak 0,8 mol gas N<span class="chem-sub">2</span>O<span class="chem-sub">5</span> terurai menjadi gas NO<span class="chem-sub">2</span> dan gas O<span class="chem-sub">2</span> menurut persamaan:<br><div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm text-center">2 N<span class="chem-sub">2</span>O<span class="chem-sub">5</span>(g) → 4 NO<span class="chem-sub">2</span>(g) + O<span class="chem-sub">2</span>(g)</div>Setelah reaksi berlangsung selama 20 detik, tersisa 0,4 mol gas N<span class="chem-sub">2</span>O<span class="chem-sub">5</span>. Laju pembentukan gas NO<span class="chem-sub">2</span> adalah…`,
+        options: [
+          { id: 'A', text: '0,04 M/s' },
+          { id: 'B', text: '0,005 M/s' },
+          { id: 'C', text: '0,08 M/s' },
+          { id: 'D', text: '0,02 M/s' },
+          { id: 'E', text: '0,01 M/s' }
+        ],
+        answer: 'D' // N2O5 bereaksi = 0,4 mol -> NO2 terbentuk = 0,8 mol -> [NO2] = 0,8/2 = 0,4 M -> v = 0,4/20 = 0,02 M/s
+      },
+      {
+        id: 16,
+        type: 'matrix',
+        typeLabel: 'Pengelompokan Variabel',
+        question: `Gas nitrogen dioksida yang berwarna merah kecoklatan dapat membentuk reaksi kesetimbangan dengan gas dinitrogen tetraoksida yang tak berwarna dalam suatu wadah tertutup dengan volume tertentu sesuai persamaan termokimia berikut:<br><div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm text-center">2 NO<span class="chem-sub">2</span>(g) <span class="text-slate-400">(Merah coklat)</span> &nbsp;⇌&nbsp; N<span class="chem-sub">2</span>O<span class="chem-sub">4</span>(g) <span class="text-slate-400">(Tak berwarna)</span> &nbsp;&nbsp; ΔH = –57,20 kJ</div>Ketika suhu dinaikkan, warna campuran merah coklat semakin pekat.<br><br>Berdasarkan informasi dari soal, kelompokkan variabel berikut apakah termasuk ke dalam <strong>Variabel Bebas</strong>, <strong>Variabel Terikat</strong>, atau <strong>Variabel Kontrol</strong>!`,
+        columns: ['Variabel Bebas', 'Variabel Terikat', 'Variabel Kontrol'],
+        rows: [
+          { id: 'r1', label: 'A. Volume wadah tertutup' },
+          { id: 'r2', label: 'B. Suhu sistem reaksi' },
+          { id: 'r3', label: 'C. Perubahan kepekatan warna campuran' }
+        ],
+        answer: {
+          r1: 'Variabel Kontrol',
+          r2: 'Variabel Bebas',
+          r3: 'Variabel Terikat'
+        }
+      },
+      {
+        id: 17,
+        type: 'multiple',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        question: `Seorang murid melakukan percobaan reaksi antara 24 gram logam magnesium (Mg, A<span class="chem-sub">r</span> = 24 g/mol) dengan larutan asam klorida (HCl) 3 M sebanyak 1 Liter, pada kondisi STP (<em>Standard Temperature and Pressure</em>). Reaksi yang terjadi sebagai berikut:<br><div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm text-center">Mg(s) + 2 HCl(aq) → MgCl<span class="chem-sub">2</span>(aq) + H<span class="chem-sub">2</span>(g)</div>Berdasarkan reaksi tersebut, pilihlah pernyataan yang benar berkaitan dengan zat reaktan dan produk! <em>(Jawaban benar lebih dari satu)</em>`,
+        options: [
+          { id: 'A', text: 'Mol Mg yang bereaksi adalah 1 mol' },
+          { id: 'B', text: 'Volume H<span class="chem-sub">2</span> yang dihasilkan adalah 22,4 L' },
+          { id: 'C', text: 'HCl adalah reagen pembatas' },
+          { id: 'D', text: 'HCl yang bereaksi adalah 3 mol' },
+          { id: 'E', text: 'MgCl<span class="chem-sub">2</span> yang dihasilkan adalah 2 mol' }
+        ],
+        answer: ['A', 'B'] // n Mg = 1 mol (pembatas), n HCl awal = 3 mol (bereaksi 2 mol), n H2 = 1 mol -> V STP = 22,4 L
+      },
+      {
+        id: 18,
+        type: 'multiple',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        question: `Diketahui energi ikatan rata-rata:<br>
+        <div class="my-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-sm grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono">
+          <span>C–H = 413 kJ/mol</span>
+          <span>C=C = 614 kJ/mol</span>
+          <span>C–C = 348 kJ/mol</span>
+          <span>H–Br = 366 kJ/mol</span>
+          <span>C–Br = 276 kJ/mol</span>
+        </div>
+        Pada reaksi adisi etena dengan asam bromida: <strong>CH<span class="chem-sub">2</span>=CH<span class="chem-sub">2</span>(g) + HBr(g) → CH<span class="chem-sub">3</span>–CH<span class="chem-sub">2</span>Br(g)</strong>, perhatikan pernyataan berikut!<br>
+        <ol class="list-decimal list-inside space-y-1 my-2 text-slate-700">
+          <li>Total energi yang diperlukan untuk pemutusan ikatan reaktan adalah 2632 kJ/mol</li>
+          <li>Total energi yang dibebaskan pada pembentukan ikatan produk adalah 2689 kJ/mol</li>
+          <li>Perubahan entalpi reaksi (∆H) bernilai -57 kJ/mol</li>
+          <li>Reaksi adisi tersebut tergolong reaksi endoterm</li>
+          <li>Perubahan entalpi reaksi (∆H) bernilai +57 kJ/mol</li>
+        </ol>
+        Pernyataan yang tepat adalah... <em>(Pilih semua pernyataan yang benar)</em>`,
+        options: [
+          { id: 'A', text: 'Pernyataan (1)' },
+          { id: 'B', text: 'Pernyataan (2)' },
+          { id: 'C', text: 'Pernyataan (3)' },
+          { id: 'D', text: 'Pernyataan (4)' },
+          { id: 'E', text: 'Pernyataan (5)' }
+        ],
+        answer: ['A', 'B', 'C'] // Reaktan: 4(413)+614+366 = 2632; Produk: 5(413)+348+276 = 2689; ΔH = 2632 - 2689 = -57 kJ/mol (eksoterm)
+      },
+      {
+        id: 19,
+        type: 'multiple',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        question: `Atom-atom dalam molekul yang berbentuk tetrahedron akan berada dalam suatu ruang piramida segitiga dengan keempat bidang permukaan segitiga sama sisi. Atom pusat terletak di pusat tetrahedron dan keempat atom lain berada pada keempat titik sudut yang mempunyai sudut ikatan 109,5°. Berikut ini yang merupakan contoh molekul tetrahedral adalah… <em>(Jawaban benar lebih dari satu)</em>`,
+        options: [
+          { id: 'A', text: 'CH<span class="chem-sub">4</span>' },
+          { id: 'B', text: 'BCl<span class="chem-sub">3</span>' },
+          { id: 'C', text: 'SF<span class="chem-sub">6</span>' },
+          { id: 'D', text: 'SiCl<span class="chem-sub">4</span>' },
+          { id: 'E', text: 'PCl<span class="chem-sub">5</span>' }
+        ],
+        answer: ['A', 'D'] // CH4 dan SiCl4 sama-sama AX4 (tetrahedral)
+      },
+      {
+        id: 20,
+        type: 'multiple',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        question: `Menyampaikan informasi apa adanya tanpa mengurangi atau melebih-lebihkan mencerminkan integritas seorang muslim baik dalam data ilmiah maupun ucapan sehari-hari. Hal ini selaras dengan aturan yang ada dalam penulisan persamaan termokimia. Berikut ini yang merupakan aturan penulisan persamaan termokimia adalah… <em>(Pilih semua jawaban yang benar)</em>`,
+        options: [
+          { id: 'A', text: 'Wajib menuliskan wujud zat (s, l, g, aq) dan koefisien stoikiometri secara tepat karena perubahan wujud memengaruhi nilai ∆H' },
+          { id: 'B', text: 'Jika suatu reaksi dibalik arahnya, tanda ∆H juga harus dibalik (dari negatif menjadi positif, atau sebaliknya)' },
+          { id: 'C', text: 'Jika koefisien reaksi dikalikan dengan faktor n, maka nilai ∆H juga dikalikan n; jika dibagi, ∆H juga ikut dibagi' },
+          { id: 'D', text: 'Tanda dan nilai perubahan entalpi (∆H) tidak dipengaruhi oleh jumlah mol zat yang bereaksi' },
+          { id: 'E', text: 'Jika koefisien reaksi dikalikan dengan faktor n, maka nilai ∆H harus dibagi dengan n' }
+        ],
+        answer: ['A', 'B', 'C']
+      },
+      {
+        id: 21,
+        type: 'matrix',
+        typeLabel: 'Benar / Salah',
+        question: `Perhatikan gambar berikut dan tentukan pernyataan benar/salah!<br>
+        <div class="my-4 flex justify-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 inline-flex flex-col items-center">
+            <img 
+              src="https://iili.io/oCXhPXS.png" 
+              alt="Model Geometri Molekul Segitiga Bipiramida" 
+              class="max-w-full sm:max-w-xs h-auto rounded-xl object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/260x260/f8fafc/0f172a?text=Model+Molekul+AX5';"
+            />
+            <span class="text-xs text-slate-500 mt-2 font-medium">Model Geometri Molekul (ax = aksial, eq = ekuatorial)</span>
+          </div>
+        </div>`,
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { id: 'r1', label: 'Merupakan bentuk geometri segitiga bipiramida (trigonal bipiramida)' },
+          { id: 'r2', label: 'Setiap ikatan pada bidang segitiga (ekuatorial) membentuk sudut 90°' },
+          { id: 'r3', label: 'Contoh molekul yang memiliki bentuk ini adalah PCl<span class="chem-sub">5</span>' }
+        ],
+        answer: {
+          r1: 'Benar',
+          r2: 'Salah', // Sudut ekuatorial-ekuatorial adalah 120°, sedangkan aksial-ekuatorial 90°
+          r3: 'Benar'
+        }
+      },
+      {
+        id: 22,
+        type: 'matrix',
+        typeLabel: 'Benar / Salah',
+        question: `Perhatikan gambar berikut!<br>
+        <div class="my-4 flex justify-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 max-w-sm w-full flex flex-col items-center">
+            <img 
+              src="https://iili.io/oCXw5MP.png" 
+              alt="Ilustrasi Sistem dan Lingkungan Larutan CuSO4" 
+              class="max-w-full h-auto rounded-xl object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/320x240/f8fafc/0f172a?text=Sistem+dan+Lingkungan';"
+            />
+          </div>
+        </div>
+        Sebagaimana sistem dan lingkungan yang selalu saling memengaruhi melalui pertukaran energi, setiap individu muslim merupakan bagian dari lingkungan sosial yang memengaruhi sekaligus memberi manfaat bagi sekitarnya. Berdasarkan interaksi antara sistem dan lingkungan, tentukan pernyataan <strong>Benar</strong> atau <strong>Salah</strong> berikut!`,
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { id: 'r1', label: 'Lingkungan merupakan bagian yang menjadi objek utama pengamatan' },
+          { id: 'r2', label: 'Sistem adalah bagian tertentu dari alam semesta yang menjadi pusat perhatian pengamatan' },
+          { id: 'r3', label: 'Sistem selalu bertindak sebagai penghasil kalor (eksoterm)' }
+        ],
+        answer: {
+          r1: 'Salah',
+          r2: 'Benar',
+          r3: 'Salah'
+        }
+      },
+      {
+        id: 23,
+        type: 'matrix',
+        typeLabel: 'Benar / Salah',
+        question: `Faktor yang memengaruhi laju reaksi kimia menunjukkan bagaimana hukum alam (<em>sunnatullah</em>) di tingkat partikel sejalan dengan prinsip percepatan kebaikan (<em>fastabiqul khairat</em>), ikhtiar, dan peran sosial seorang muslim. Berikut ini tentukan pernyataan <strong>Benar</strong> atau <strong>Salah</strong> tentang fenomena faktor laju reaksi dalam kehidupan sehari-hari!`,
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { id: 'r1', label: 'Potongan daging yang dicincang kecil atau zat berbentuk serbuk memiliki luas permukaan sentuh lebih besar, sehingga lebih mudah berinteraksi dan bereaksi cepat' },
+          { id: 'r2', label: 'Semakin tinggi konsentrasi larutan, semakin sedikit jumlah partikel dalam ruang yang sama sehingga frekuensi tumbukan efektif meningkat' },
+          { id: 'r3', label: 'Kenaikan suhu meningkatkan energi kinetik partikel sehingga mampu melampaui energi aktivasi (batas energi minimum untuk bereaksi)' }
+        ],
+        answer: {
+          r1: 'Benar',
+          r2: 'Salah', // Seharusnya semakin BANYAK jumlah partikel dalam ruang yang sama
+          r3: 'Benar'
+        }
+      },
+      {
+        id: 24,
+        type: 'matrix',
+        typeLabel: 'Benar / Salah',
+        question: `Penyelesaian persamaan gelombang Schrödinger menghasilkan tiga bilangan yang mencirikan alamat elektron di sekitar inti atom. Tiga bilangan ini disebut dengan bilangan kuantum, yang terdiri dari bilangan kuantum utama, bilangan kuantum azimut, dan bilangan kuantum magnetik. Selain tiga bilangan kuantum tersebut terdapat bilangan kuantum spin, karena elektron selama mengelilingi inti berputar pada sumbunya dengan arah yang berbeda. Tentukan pernyataan <strong>Benar</strong> atau <strong>Salah</strong> berikut!`,
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { id: 'r1', label: 'Bilangan kuantum utama (n) menunjukkan letak elektron pada subkulit' },
+          { id: 'r2', label: 'Bilangan kuantum azimut (l) menunjukkan letak elektron pada orbital' },
+          { id: 'r3', label: 'Bilangan kuantum spin (s) menunjukkan arah perputaran (rotasi) elektron pada sumbunya' }
+        ],
+        answer: {
+          r1: 'Salah', // Utama = kulit; Azimut = subkulit; Magnetik = orbital
+          r2: 'Salah',
+          r3: 'Benar'
+        }
+      },
+      {
+        id: 25,
+        type: 'matrix',
+        typeLabel: 'Benar / Salah',
+        question: `Berdasarkan teori stoikiometri kimia, tentukan pernyataan <strong>Benar</strong> atau <strong>Salah</strong> berikut!`,
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { id: 'r1', label: 'Perbandingan mol pada reaksi pembentukan air (2H<span class="chem-sub">2</span> + O<span class="chem-sub">2</span> → 2H<span class="chem-sub">2</span>O) adalah 1 : 1 : 2' },
+          { id: 'r2', label: 'Jumlah mol suatu zat dapat diperoleh dengan membagi massa zat dengan volume larutan' },
+          { id: 'r3', label: '1 mol zat setara dengan 6,02 × 10<span class="chem-sup">23</span> partikel (atom, molekul, atau ion)' }
+        ],
+        answer: {
+          r1: 'Salah', // Perbandingan koefisien/mol adalah 2 : 1 : 2
+          r2: 'Salah', // Mol = massa / Mr
+          r3: 'Benar'
+        }
+      }
+    ];
+
+    // Daftar siswa cadangan jika URL GAS belum diisi / offline
+    const FALLBACK_STUDENTS = [
+      "A.AISYAH HUMAIRA NURMUHAMMAD",
+      "ALIF FIRMANSYAH MONOARFA",
+      "FATHIYYAH NAAILAH ABDULLAH",
+      "LUTFIAH NUR MAGFIRAH PAKAYA",
+      "MUHAMMAD FAIZ DAKO",
+      "NIDA' HUSNIAH R. MA'RUF",
+      "NURUL ISTIQOMAH R. ALI",
+      "SHOFIYYAH SHOLIHAH ADAM",
+      "ZUHAIRAH DINIYYAH ATIFAH PAKUDU"
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    let allStudents = [];
+    let serverSubmittedList = [];
+    let examState = {
+      studentName: "",
+      subject: "Kimia",
+      questionOrder: [], // Array ID soal yang sudah diacak
+      answers: {},       // { [questionId]: value }
+      doubts: {},        // { [questionId]: boolean }
+      currentIndex: 0,
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      startTimeISO: null,
+      tabViolations: 0,
+      isRunning: false
+    };
+
+    let timerInterval = null;
+    let isSubmitting = false;
+
+    // ==================== INISIALISASI HALAMAN ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      setupSearchListener();
+      fetchInitialData();
+      checkExistingSession();
+      setupAntiCheatListener();
+    });
+
+    /**
+     * Mengambil daftar Nama Siswa dan Mata Pelajaran dari Google Apps Script (GET)
+     */
+    async function fetchInitialData() {
+      const statusBadge = document.getElementById("serverStatusBadge");
+      const statusDot = document.getElementById("serverDot");
+      const statusText = document.getElementById("serverStatusText");
+
+      if (!GAS_URL || GAS_URL === "MASUKKAN_URL_WEB_APP_GAS_DI_SINI") {
+        // Gunakan daftar fallback jika GAS_URL belum dikonfigurasi
+        allStudents = [...FALLBACK_STUDENTS];
+        populateStudentDropdown(allStudents);
+        statusBadge.className = "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-blue-500";
+        statusText.textContent = "Mode Pratinjau Lokal (Daftar siswa contoh dimuat).";
+        return;
+      }
+
+      showLoading("Mengambil Data Peserta", "Menghubungkan ke database sekolah...");
+      try {
+        const response = await fetch(GAS_URL, { method: "GET" });
+        if (!response.ok) throw new Error("Gagal merespons server");
+        const data = await response.json();
+
+        // Sinkron dengan properti JSON dari Code.gs: daftarSiswa, daftarMapel, sudahUjian
+        const fetchedStudents = data.daftarSiswa || data.students || data.siswa || [];
+        const fetchedSubjects = data.daftarMapel || data.subjects || data.mapel || ["Kimia"];
+        serverSubmittedList = Array.isArray(data.sudahUjian) ? data.sudahUjian : [];
+
+        allStudents = Array.isArray(fetchedStudents) && fetchedStudents.length > 0
+          ? fetchedStudents.map(item => typeof item === "string" ? item : (item.nama || item.name || String(item)))
+          : [...FALLBACK_STUDENTS];
+
+        populateStudentDropdown(allStudents);
+
+        const subjectSelect = document.getElementById("subjectSelect");
+        if (Array.isArray(fetchedSubjects) && fetchedSubjects.length > 0) {
+          subjectSelect.innerHTML = "";
+          fetchedSubjects.forEach(subj => {
+            const label = typeof subj === "string" ? subj : (subj.nama || subj.name || String(subj));
+            const opt = document.createElement("option");
+            opt.value = label;
+            opt.textContent = label;
+            if (label.toLowerCase().includes("kimia")) opt.selected = true;
+            subjectSelect.appendChild(opt);
+          });
+        }
+
+        statusBadge.className = "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        statusText.textContent = `Terhubung • ${allStudents.length} peserta terdaftar siap.`;
+      } catch (error) {
+        allStudents = [...FALLBACK_STUDENTS];
+        populateStudentDropdown(allStudents);
+        statusBadge.className = "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        statusText.textContent = "Koneksi server gagal. Menggunakan daftar cadangan.";
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function populateStudentDropdown(list) {
+      const select = document.getElementById("studentSelect");
+      const currentValue = select.value;
+      select.innerHTML = '<option value="">-- Pilih Nama Anda dari Daftar --</option>';
+      list.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === currentValue) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function setupSearchListener() {
+      const searchInput = document.getElementById("studentSearch");
+      searchInput.addEventListener("input", (e) => {
+        const keyword = e.target.value.toLowerCase().trim();
+        const filtered = allStudents.filter(name => name.toLowerCase().includes(keyword));
+        populateStudentDropdown(filtered);
+        if (filtered.length === 1) {
+          document.getElementById("studentSelect").value = filtered[0];
+        }
+      });
+    }
+
+    /**
+     * Memeriksa apakah ada sesi ujian yang belum selesai tersimpan di localStorage
+     */
+    function checkExistingSession() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!savedRaw) return;
+        const saved = JSON.parse(savedRaw);
+        if (saved && saved.isRunning && saved.studentName && saved.questionOrder?.length > 0) {
+          examState = saved;
+          enterExamUI();
+        }
+      } catch (err) {
+        localStorage.removeItem(STORAGE_KEY_STATE);
+      }
+    }
+
+    function saveStateToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(examState));
+      } catch (e) {
+        // Abaikan jika kuota storage penuh
+      }
+    }
+
+    /**
+     * Validasi & Mulai Ujian
+     */
+    function handleStartExam() {
+      const studentName = document.getElementById("studentSelect").value.trim();
+      const subject = document.getElementById("subjectSelect").value.trim();
+
+      if (!studentName) {
+        showCustomModal({
+          type: "warning",
+          title: "Nama Peserta Belum Dipilih",
+          message: "Silakan pilih nama Anda terlebih dahulu pada daftar peserta sebelum memulai ujian.",
+          buttons: [{ label: "Mengerti", variant: "primary" }]
+        });
+        return;
+      }
+
+      // Cek riwayat pengumpulan agar tidak dapat mengerjakan ulang mapel yang sama
+      if (hasAlreadySubmitted(studentName, subject)) {
+        showCustomModal({
+          type: "danger",
+          title: "Akses Ujian Ditolak",
+          message: `Peserta atas nama <strong>${escapeHtml(studentName)}</strong> tercatat sudah mengumpulkan ujian untuk mata pelajaran <strong>${escapeHtml(subject)}</strong>. Setiap peserta hanya diperbolehkan mengerjakan 1 kali.`,
+          buttons: [{ label: "Tutup", variant: "primary" }]
+        });
+        return;
+      }
+
+      // Acak urutan soal (Fisher-Yates Shuffle)
+      const shuffledIds = QUESTION_BANK.map(q => q.id);
+      for (let i = shuffledIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledIds[i], shuffledIds[j]] = [shuffledIds[j], shuffledIds[i]];
+      }
+
+      examState = {
+        studentName,
+        subject,
+        questionOrder: shuffledIds,
+        answers: {},
+        doubts: {},
+        currentIndex: 0,
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        startTimeISO: new Date().toISOString(),
+        tabViolations: 0,
+        isRunning: true
+      };
+
+      saveStateToLocal();
+      enterExamUI();
+    }
+
+    function hasAlreadySubmitted(studentName, subject) {
+      // Cek dari data riwayat pengumpulan server (sudahUjian dari Code.gs)
+      const inServer = serverSubmittedList.some(item =>
+        String(item.nama || "").trim().toLowerCase() === studentName.toLowerCase() &&
+        String(item.mapel || "").trim().toLowerCase() === subject.toLowerCase()
+      );
+      if (inServer) return true;
+
+      // Cek juga cadangan di localStorage perangkat
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SUBMITTED);
+        if (!raw) return false;
+        const records = JSON.parse(raw);
+        const key = `${studentName.toLowerCase()}__${subject.toLowerCase()}`;
+        return Boolean(records[key]);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markAsSubmitted(studentName, subject) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SUBMITTED);
+        const records = raw ? JSON.parse(raw) : {};
+        const key = `${studentName.toLowerCase()}__${subject.toLowerCase()}`;
+        records[key] = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY_SUBMITTED, JSON.stringify(records));
+      } catch (e) {}
+    }
+
+    /**
+     * Masuk ke Antarmuka Pengerjaan Soal
+     */
+    function enterExamUI() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("receiptView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+
+      document.getElementById("headerStudentName").textContent = examState.studentName;
+      updateViolationBadge();
+      renderNavGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+
+    /**
+     * Timer Hitung Mundur Otomatis
+     */
+    function startCountdownTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (!examState.isRunning) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        examState.remainingSeconds -= 1;
+        if (examState.remainingSeconds <= 0) {
+          examState.remainingSeconds = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          submitExam(true); // Kumpulkan otomatis saat waktu habis
+          return;
+        }
+
+        updateTimerDisplay();
+        if (examState.remainingSeconds % 5 === 0) {
+          saveStateToLocal();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(examState.remainingSeconds / 60);
+      const secs = examState.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const display = document.getElementById("timerDisplay");
+      const timerBox = document.getElementById("timerBox");
+
+      display.textContent = formatted;
+      if (examState.remainingSeconds <= 300) {
+        timerBox.classList.remove("bg-slate-900");
+        timerBox.classList.add("bg-rose-600", "animate-pulse");
+      } else {
+        timerBox.classList.add("bg-slate-900");
+        timerBox.classList.remove("bg-rose-600", "animate-pulse");
+      }
+    }
+
+    /**
+     * Anti-Curang: Deteksi Pindah Tab / Keluar Aplikasi
+     */
+    function setupAntiCheatListener() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && examState.isRunning && !isSubmitting) {
+          examState.tabViolations += 1;
+          saveStateToLocal();
+          updateViolationBadge();
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        if (examState.isRunning && examState.tabViolations > 0 && !isSubmitting) {
+          // Tampilkan peringatan sopan jika baru saja kembali setelah meninggalkan tab
+          const lastWarned = Number(sessionStorage.getItem("last_warned_count") || 0);
+          if (examState.tabViolations > lastWarned) {
+            sessionStorage.setItem("last_warned_count", String(examState.tabViolations));
+            showCustomModal({
+              type: "warning",
+              title: "Peringatan Fokus Ujian",
+              message: `Sistem mendeteksi Anda berpindah tab atau meninggalkan layar ujian (Total tercatat: <strong>${examState.tabViolations} kali</strong>).<br><br>Harap tetap berada di halaman ujian ini. Aktivitas ini tercatat otomatis pada laporan pengawas.`,
+              buttons: [{ label: "Saya Mengerti & Lanjutkan", variant: "primary" }]
+            });
+          }
+        }
+      });
+    }
+
+    function updateViolationBadge() {
+      const badge = document.getElementById("headerViolationBadge");
+      const countEl = document.getElementById("violationCountDisplay");
+      if (examState.tabViolations > 0) {
+        badge.classList.remove("hidden");
+        countEl.textContent = examState.tabViolations;
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Render Soal Aktif Berdasarkan Tipe Soal
+     */
+    function renderCurrentQuestion() {
+      const qId = examState.questionOrder[examState.currentIndex];
+      const question = QUESTION_BANK.find(q => q.id === qId);
+      if (!question) return;
+
+      document.getElementById("currentQuestionNumber").textContent = examState.currentIndex + 1;
+      document.getElementById("questionTypeBadge").textContent = question.typeLabel;
+
+      const container = document.getElementById("questionContainer");
+      const userAnswer = examState.answers[qId];
+
+      let html = `
+        <div class="text-slate-800 text-sm sm:text-base leading-relaxed font-normal">
+          ${question.question}
+        </div>
+      `;
+
+      // Render Opsi Jawaban sesuai tipe soal
+      if (question.type === "single") {
+        html += `<div class="space-y-3 pt-2">`;
+        question.options.forEach(opt => {
+          const isChecked = userAnswer === opt.id;
+          html += `
+            <label class="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition select-none ${
+              isChecked 
+                ? "border-brand-600 bg-brand-50/70 shadow-sm" 
+                : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            }">
+              <input 
+                type="radio" 
+                name="q_${qId}" 
+                value="${opt.id}" 
+                ${isChecked ? "checked" : ""}
+                onchange="handleSingleAnswer(${qId}, '${opt.id}')"
+                class="sr-only"
+              />
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${
+                isChecked 
+                  ? "bg-brand-600 text-white" 
+                  : "bg-slate-100 text-slate-700"
+              }">
+                ${opt.id}
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 pt-1 leading-snug">${opt.text}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      } else if (question.type === "multiple") {
+        const selectedArr = Array.isArray(userAnswer) ? userAnswer : [];
+        html += `
+          <div class="bg-blue-50/80 border border-blue-200 text-blue-800 text-xs px-3.5 py-2.5 rounded-xl font-medium">
+            Petunjuk: Pilih <strong>lebih dari satu</strong> jawaban yang menurut Anda benar dengan mencentang kotak pilihan.
+          </div>
+          <div class="space-y-3 pt-1">
+        `;
+        question.options.forEach(opt => {
+          const isChecked = selectedArr.includes(opt.id);
+          html += `
+            <label class="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition select-none ${
+              isChecked 
+                ? "border-brand-600 bg-brand-50/70 shadow-sm" 
+                : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            }">
+              <input 
+                type="checkbox" 
+                value="${opt.id}" 
+                ${isChecked ? "checked" : ""}
+                onchange="handleMultipleAnswer(${qId}, '${opt.id}', this.checked)"
+                class="w-5 h-5 mt-1 accent-brand-600 rounded shrink-0"
+              />
+              <span class="text-sm sm:text-base text-slate-800 leading-snug">${opt.text}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      } else if (question.type === "matrix") {
+        const currentMatrix = (userAnswer && typeof userAnswer === "object") ? userAnswer : {};
+        html += `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="py-3 px-4 font-semibold">Pernyataan / Variabel</th>
+                  ${question.columns.map(col => `<th class="py-3 px-3 text-center font-semibold w-28 sm:w-32">${col}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                ${question.rows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 1 ? "bg-slate-50/60" : "bg-white"} hover:bg-brand-50/30 transition">
+                    <td class="py-3.5 px-4 text-slate-800 leading-snug font-medium">${row.label}</td>
+                    ${question.columns.map(col => {
+                      const isSelected = currentMatrix[row.id] === col;
+                      return `
+                        <td class="py-3.5 px-3 text-center">
+                          <label class="inline-flex items-center justify-center w-full h-full cursor-pointer py-1">
+                            <input 
+                              type="radio" 
+                              name="matrix_${qId}_${row.id}" 
+                              value="${col}"
+                              ${isSelected ? "checked" : ""}
+                              onchange="handleMatrixAnswer(${qId}, '${row.id}', '${col}')"
+                              class="w-5 h-5 accent-brand-600 cursor-pointer"
+                            />
+                          </label>
+                        </td>
+                      `;
+                    }).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // Update status tombol Ragu-ragu & Prev/Next
+      const isDoubt = Boolean(examState.doubts[qId]);
+      document.getElementById("doubtCheckbox").checked = isDoubt;
+
+      document.getElementById("prevBtn").disabled = examState.currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (examState.currentIndex === examState.questionOrder.length - 1) {
+        nextBtn.innerHTML = `<span>Selesai & Cek</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+        nextBtn.onclick = () => confirmSubmitExam();
+      } else {
+        nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      updateNavGridStyles();
+      updateAnsweredProgress();
+    }
+
+    // ==================== HANDLER INPUT JAWABAN ====================
+    function handleSingleAnswer(qId, optionId) {
+      examState.answers[qId] = optionId;
+      saveStateToLocal();
+      renderCurrentQuestion();
+    }
+
+    function handleMultipleAnswer(qId, optionId, isChecked) {
+      let current = Array.isArray(examState.answers[qId]) ? [...examState.answers[qId]] : [];
+      if (isChecked) {
+        if (!current.includes(optionId)) current.push(optionId);
+      } else {
+        current = current.filter(id => id !== optionId);
+      }
+      if (current.length > 0) {
+        examState.answers[qId] = current.sort();
+      } else {
+        delete examState.answers[qId];
+      }
+      saveStateToLocal();
+      renderCurrentQuestion();
+    }
+
+    function handleMatrixAnswer(qId, rowId, colValue) {
+      const current = (examState.answers[qId] && typeof examState.answers[qId] === "object")
+        ? { ...examState.answers[qId] }
+        : {};
+      current[rowId] = colValue;
+      examState.answers[qId] = current;
+      saveStateToLocal();
+      updateNavGridStyles();
+      updateAnsweredProgress();
+    }
+
+    function toggleDoubt() {
+      const qId = examState.questionOrder[examState.currentIndex];
+      examState.doubts[qId] = !examState.doubts[qId];
+      document.getElementById("doubtCheckbox").checked = examState.doubts[qId];
+      saveStateToLocal();
+      updateNavGridStyles();
+    }
+
+    function navigateQuestion(step) {
+      const target = examState.currentIndex + step;
+      if (target >= 0 && target < examState.questionOrder.length) {
+        examState.currentIndex = target;
+        saveStateToLocal();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function jumpToQuestion(index) {
+      examState.currentIndex = index;
+      saveStateToLocal();
+      renderCurrentQuestion();
+      // Tutup drawer di mobile jika terbuka
+      const drawer = document.getElementById("navPanelDrawer");
+      if (window.innerWidth < 1024 && !drawer.classList.contains("hidden")) {
+        toggleMobileNav();
+      }
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById("navPanelDrawer");
+      if (drawer.classList.contains("hidden")) {
+        drawer.classList.remove("hidden");
+        drawer.classList.add("fixed", "inset-x-4", "top-20", "z-40", "shadow-2xl", "max-h-[80vh]", "overflow-y-auto");
+      } else {
+        drawer.classList.add("hidden");
+        drawer.classList.remove("fixed", "inset-x-4", "top-20", "z-40", "shadow-2xl", "max-h-[80vh]", "overflow-y-auto");
+      }
+    }
+
+    /**
+     * Cek apakah suatu soal dianggap sudah terjawab
+     */
+    function isQuestionAnswered(qId) {
+      const question = QUESTION_BANK.find(q => q.id === qId);
+      const ans = examState.answers[qId];
+      if (!question || ans === undefined || ans === null) return false;
+
+      if (question.type === "single") {
+        return typeof ans === "string" && ans.length > 0;
+      }
+      if (question.type === "multiple") {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      if (question.type === "matrix") {
+        return typeof ans === "object" && question.rows.every(r => Boolean(ans[r.id]));
+      }
+      return false;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+      examState.questionOrder.forEach((qId, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `navBtn_${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+      updateNavGridStyles();
+    }
+
+    function updateNavGridStyles() {
+      examState.questionOrder.forEach((qId, idx) => {
+        const btn = document.getElementById(`navBtn_${idx}`);
+        if (!btn) return;
+
+        const answered = isQuestionAnswered(qId);
+        const doubt = Boolean(examState.doubts[qId]);
+        const isCurrent = idx === examState.currentIndex;
+
+        let colorClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
+        if (doubt) {
+          colorClass = "bg-amber-400 text-amber-950 hover:bg-amber-500 border-amber-500";
+        } else if (answered) {
+          colorClass = "bg-emerald-500 text-white hover:bg-emerald-600 border-emerald-600";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-slate-900 scale-105" : "";
+        btn.className = `h-10 rounded-xl font-bold text-xs border transition flex items-center justify-center ${colorClass} ${ringClass}`;
+      });
+    }
+
+    function updateAnsweredProgress() {
+      let count = 0;
+      examState.questionOrder.forEach(qId => {
+        if (isQuestionAnswered(qId)) count++;
+      });
+      document.getElementById("answeredProgressText").textContent = `${count}/${examState.questionOrder.length}`;
+    }
+
+    /**
+     * Perhitungan Skor Objektif Otomatis (Skala 0 - 100)
+     */
+    function calculateObjectiveScore() {
+      let totalPoints = 0;
+      const maxPoints = QUESTION_BANK.length; // 25 soal, masing-masing bobot 1 poin (parsial untuk matrix/multiple)
+
+      QUESTION_BANK.forEach(q => {
+        const userAns = examState.answers[q.id];
+        if (!userAns) return;
+
+        if (q.type === "single") {
+          if (userAns === q.answer) {
+            totalPoints += 1;
+          }
+        } else if (q.type === "multiple") {
+          if (Array.isArray(userAns)) {
+            const correctSet = new Set(q.answer);
+            let correctSelected = 0;
+            let wrongSelected = 0;
+            userAns.forEach(choice => {
+              if (correctSet.has(choice)) correctSelected++;
+              else wrongSelected++;
+            });
+            // Skoring proporsional dengan penalti pilihan salah agar adil
+            const rawRatio = Math.max(0, (correctSelected - wrongSelected) / q.answer.length);
+            totalPoints += rawRatio;
+          }
+        } else if (q.type === "matrix") {
+          if (typeof userAns === "object") {
+            let rowMatches = 0;
+            q.rows.forEach(row => {
+              if (userAns[row.id] === q.answer[row.id]) {
+                rowMatches++;
+              }
+            });
+            totalPoints += rowMatches / q.rows.length;
+          }
+        }
+      });
+
+      const finalScore = Math.round((totalPoints / maxPoints) * 100 * 100) / 100;
+      return finalScore;
+    }
+
+    /**
+     * Konfirmasi Sebelum Mengumpulkan Ujian
+     */
+    function confirmSubmitExam() {
+      let unansweredCount = 0;
+      let doubtCount = 0;
+
+      examState.questionOrder.forEach(qId => {
+        if (!isQuestionAnswered(qId)) unansweredCount++;
+        if (examState.doubts[qId]) doubtCount++;
+      });
+
+      let warningNotes = "";
+      if (unansweredCount > 0 || doubtCount > 0) {
+        warningNotes = `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
+          ${unansweredCount > 0 ? `<p>• Masih ada <strong>${unansweredCount} soal</strong> yang belum dijawab lengkap.</p>` : ""}
+          ${doubtCount > 0 ? `<p>• Masih ada <strong>${doubtCount} soal</strong> yang ditandai ragu-ragu.</p>` : ""}
+        </div>`;
+      }
+
+      showCustomModal({
+        type: "confirm",
+        title: "Kumpulkan Jawaban Ujian?",
+        message: `Pastikan Anda telah memeriksa kembali seluruh jawaban Anda. Setelah dikumpulkan, jawaban tidak dapat diubah kembali.${warningNotes}`,
+        buttons: [
+          { label: "Periksa Kembali", variant: "secondary" },
+          {
+            label: "Ya, Kumpulkan Sekarang",
+            variant: "danger",
+            onClick: () => submitExam(false)
+          }
+        ]
+      });
+    }
+
+    /**
+     * Pengiriman Data Hasil Ujian ke Google Apps Script (POST text/plain)
+     */
+    async function submitExam(isAutoTimeout = false) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      examState.isRunning = false;
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSeconds = Math.max(1, EXAM_DURATION_SECONDS - examState.remainingSeconds);
+      const minsUsed = Math.floor(elapsedSeconds / 60);
+      const secsUsed = elapsedSeconds % 60;
+      const durationFormatted = `${minsUsed} menit ${secsUsed} detik`;
+
+      const objectiveScore = calculateObjectiveScore();
+      const timestampStr = new Date().toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "medium"
+      });
+
+      // Susun detail jawaban terurut berdasarkan nomor asli soal (1..25) agar mudah dibaca di Spreadsheet
+      const orderedDetails = {};
+      QUESTION_BANK.forEach(q => {
+        orderedDetails[`Soal_${q.id}`] = examState.answers[q.id] ?? "KOSONG";
+      });
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        waktuLokal: timestampStr,
+        namaSiswa: examState.studentName,
+        mataPelajaran: examState.subject,
+        skorObjektif: objectiveScore,
+        detailJawaban: JSON.stringify(orderedDetails),
+        jumlahPindahTab: examState.tabViolations,
+        durasiPengerjaan: durationFormatted,
+        keterangan: isAutoTimeout ? "Waktu Habis (Auto-Submit)" : "Dikumpulkan Manual"
+      };
+
+      showLoading("Mengirim Jawaban Ujian", "Sedang menyimpan hasil ujian Anda ke server sekolah...");
+
+      let serverSuccess = false;
+      try {
+        if (GAS_URL && GAS_URL !== "MASUKKAN_URL_WEB_APP_GAS_DI_SINI") {
+          const response = await fetch(GAS_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) {
+            const resJson = await response.json();
+            if (resJson.status === "success" || resJson.status === "duplicate") {
+              serverSuccess = true;
+            }
+          }
+        } else {
+          // Simulasi jeda jaringan pada mode pratinjau lokal
+          await new Promise(resolve => setTimeout(resolve, 900));
+          serverSuccess = true;
+        }
+      } catch (err) {
+        serverSuccess = false;
+      } finally {
+        hideLoading();
+      }
+
+      // Tandai sudah mengumpulkan & bersihkan sesi berjalan
+      markAsSubmitted(examState.studentName, examState.subject);
+      localStorage.removeItem(STORAGE_KEY_STATE);
+
+      // Tampilkan Halaman Bukti Pengumpulan (TANPA menampilkan skor kepada siswa)
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("receiptView").classList.remove("hidden");
+
+      document.getElementById("receiptName").textContent = examState.studentName;
+      document.getElementById("receiptSubject").textContent = examState.subject;
+      document.getElementById("receiptTimestamp").textContent = timestampStr;
+      document.getElementById("receiptDuration").textContent = durationFormatted;
+
+      const syncEl = document.getElementById("receiptSyncStatus");
+      if (serverSuccess) {
+        syncEl.className = "inline-flex items-center gap-1.5 font-bold text-emerald-700";
+        syncEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tersimpan di Server Sekolah`;
+      } else {
+        syncEl.className = "inline-flex items-center gap-1.5 font-bold text-amber-700";
+        syncEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Tersimpan Lokal (Perlu Sinkronisasi)`;
+      }
+
+      isSubmitting = false;
+    }
+
+    function returnToLogin() {
+      document.getElementById("receiptView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("studentSelect").value = "";
+      document.getElementById("studentSearch").value = "";
+      populateStudentDropdown(allStudents);
+    }
+
+    // ==================== UTILITAS UI (LOADING & MODAL) ====================
+    function showLoading(title, subtitle) {
+      document.getElementById("loadingTitle").textContent = title;
+      document.getElementById("loadingSubtitle").textContent = subtitle;
+      const el = document.getElementById("loadingOverlay");
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function hideLoading() {
+      const el = document.getElementById("loadingOverlay");
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function showCustomModal({ type = "info", title, message, buttons = [] }) {
+      const modal = document.getElementById("customModal");
+      const iconBox = document.getElementById("modalIconContainer");
+      const titleEl = document.getElementById("modalTitle");
+      const msgEl = document.getElementById("modalMessage");
+      const actionsEl = document.getElementById("modalActions");
+
+      if (type === "danger") {
+        iconBox.className = "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-rose-100 text-rose-600";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+      } else if (type === "confirm") {
+        iconBox.className = "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-brand-100 text-brand-700";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        iconBox.className = "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-600";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+      actionsEl.innerHTML = "";
+
+      buttons.forEach(btn => {
+        const buttonEl = document.createElement("button");
+        buttonEl.type = "button";
+        buttonEl.textContent = btn.label;
+
+        if (btn.variant === "danger") {
+          buttonEl.className = "px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition";
+        } else if (btn.variant === "primary") {
+          buttonEl.className = "px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition";
+        } else {
+          buttonEl.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition";
+        }
+
+        buttonEl.onclick = () => {
+          closeCustomModal();
+          if (typeof btn.onClick === "function") btn.onClick();
+        };
+        actionsEl.appendChild(buttonEl);
+      });
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById("customModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
